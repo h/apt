@@ -1,0 +1,16 @@
+# Temporary: checks that a job in the "release" environment waits for approval
+# and that the environment's secrets are only released afterwards. Delete once
+# the real release workflow exists.
+name: approval-test
+on: workflow_dispatch
+permissions: {}
+jobs:
+  gated:
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - name: Show whether the environment secret was released
+        env:
+          TEST_SECRET: ${{ secrets.TEST_SECRET }}
+        run: |
+          if [ -n "$TEST_SECRET" ]; then echo "approved: secret released"; else echo "no secret"; exit 1; fi
