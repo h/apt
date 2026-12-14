@@ -16,7 +16,12 @@ Then install packages as usual, e.g. `sudo apt install headset-autoswitch`.
 
 ## Publish a package
 
-    ./publish.sh path/to/package_1.0_all.deb
+Tag the release in the package's source repository, then start the `release`
+workflow here with that tag:
 
-It copies the package here, regenerates and signs the index with the key in
-`key.asc`, then commits and pushes.
+    gh workflow run release.yml --repo h/apt -f repo=headset-autoswitch -f ref=v1.1
+
+It builds the package from the tag and regenerates the index, then waits for
+approval at https://github.com/h/apt/actions. Check the source commit and
+package checksum in the run summary before approving. Once approved, it signs
+the index with the key in `key.asc` and publishes.
