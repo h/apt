@@ -1,0 +1,4 @@
+Types: deb
+URIs: https://h.github.io/apt/
+Suites: ./
+Signed-By: /etc/apt/keyrings/h-apt.asc
