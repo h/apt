@@ -1,0 +1,23 @@
+Package: headset-autoswitch
+Architecture: all
+Version: 1.0
+Priority: optional
+Section: sound
+Maintainer: Samuel Hoffstaetter <3854874+h@users.noreply.github.com>
+Depends: udev, kmod
+Filename: ./headset-autoswitch_1.0_all.deb
+Size: 3128
+MD5sum: 4886098f44e4d0cf61c2772267287fb9
+SHA1: 59057c56a87c447ca8a35b5ee66e232a6e1de2a1
+SHA256: f21e45322a8fba09d46695988aa0634dc0fdc6d818dbfea1c27692e2245bddc6
+SHA512: 9f5e8cf0408bfc6ec6609c81b22b4bfeb55670e52d66b21593e97fe0968e2f3612fcf8a11898894814d021c4e9edb4920563aa404e3f5a6b28d48e570211f17a
+Description: remove a wireless headset's USB sound card while the headset is off
+ USB dongles for wireless headsets stay registered as sound cards when the
+ headset is switched off, so audio keeps going to them. This package unbinds
+ the dongle's sound card while the kernel reports the headset as disconnected
+ (USB wireless_status) and rebinds it when the headset comes back, so the
+ desktop switches outputs as if the dongle had been unplugged.
+ .
+ It also makes the kernel report wireless_status for the Logitech G733 by
+ driving it with hid-logitech-hidpp, as the kernel already does for the G935.
+
